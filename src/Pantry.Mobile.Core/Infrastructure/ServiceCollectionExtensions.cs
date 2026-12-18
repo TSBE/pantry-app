@@ -33,7 +33,7 @@ public static class ServiceCollectionExtensions
                 HttpMessageHandlerFactory = sp.GetRequiredService<RefreshTokenDelegatingHandler>,
                 //AuthorizationHeaderValueGetter = async () => { var credential = await sp.GetRequiredService<ISettingsService>().GetCredentials(); return credential.AccessToken; }
             };
-            return RestService.For<T>(baseUrl, settings);
+            return RestService.ForGenerated<T>(baseUrl, settings);
         });
 
         return services;
